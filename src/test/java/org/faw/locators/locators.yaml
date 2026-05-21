@@ -1,0 +1,16 @@
+homepage:
+  produk:
+    type: xpath
+    value: "//*[@id='w-dropdown-toggle-1']/div[1]"
+
+  nav-terima-pembayaran:
+    type: xpath
+    value: "//*[contains(text(), 'Terima Pembayaran')]"
+
+  nav-checkout:
+    type: xpath
+    value: "//div[@class='nav-dd_tabs-pane-grid']//div[@class='text-color-inherit'][normalize-space()='Checkout']"
+
+  headline-block:
+    type: cssSelector
+    value: "h1[class='headline-block']"
