@@ -1,5 +1,6 @@
 package org.faw.pages;
 
+import org.faw.utils.Utils;
 import org.faw.utils.YamlReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -17,7 +18,14 @@ public class BasePage {
     private final By menu_product = YamlReader.getLocator("homepage.produk");
 
     private final By terima_pembayaran = YamlReader.getLocator("homepage.nav-terima-pembayaran");
+    private final By payouts = YamlReader.getLocator("homepage.nav-payouts");
 
+    private final By checkout = YamlReader.getLocator("homepage.nav-checkout");
+    private final By direct_api = YamlReader.getLocator("homepage.nav-direct-api");
+    private final By plugin = YamlReader.getLocator("homepage.nav-plugin");
+    private final By payment_link = YamlReader.getLocator("homepage.nav-payment-link");
+    private final By digital_katalog = YamlReader.getLocator("homepage.nav-digital-katalog");
+    private final By qris = YamlReader.getLocator("homepage.nav-qris");
     private final By headline_block = YamlReader.getLocator("homepage.headline-block");
 
     public BasePage(WebDriver driver) {
@@ -26,19 +34,11 @@ public class BasePage {
     }
 
     protected WebElement find(By locator) {
-        return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
     protected void click(By locator) {
         find(locator).click();
-    }
-
-    protected void type(By locator, String text) {
-        find(locator).sendKeys(text);
-    }
-
-    protected String getText(By locator) {
-        return find(locator).getText();
     }
 
     // Consolidated methods
@@ -46,23 +46,24 @@ public class BasePage {
         driver.get(url);
     }
 
-    public void isPaymentGatewayIsVisible() {
-        find(terima_pembayaran).isDisplayed();
+    // Maximize your browser
+    public void maximizeBrowser() {
+        driver.manage().window().maximize();
     }
 
-    public void headlineIsVisible() {
-        find(headline_block).isDisplayed();
+    public void hoverOverProductMenu() {
+        Utils.hoverOverElement(driver, find(menu_product));
     }
 
-    public void clicked_menu_product() {
-        click(menu_product);
+    public boolean isAcceptPaymentsSubmenuVisible() {
+        return find(terima_pembayaran).isDisplayed();
     }
 
-    public void clickedMenuTerimaPembayaran() {
+    public boolean isPayoutsSubmenuVisible() {
+        return find(payouts).isDisplayed();
+    }
+
+    public void clickAcceptPaymentsSubmenu() {
         click(terima_pembayaran);
-    }
-
-    public void verifyTerimaPembayaranTitleHeadLine() {
-        getText(headline_block);
     }
 }
